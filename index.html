@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeenDisJob: you’ve seen this listing</title>
+<meta name="description" content="Open-source Chrome extension that warns you when a job listing looks like one you’ve already seen.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top-stripe"></div>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top"><span class="brand-mark"><img src="icon.png" alt="" width="30" height="30"></span>SeenDisJob</a>
+    <nav aria-label="Main">
+      <a class="nav-section" href="#how">How it works</a>
+      <a class="nav-section" href="#privacy">Privacy</a>
+      <a class="nav-section" href="#faq">FAQ</a>
+      <a href="https://github.com/UprightCode-hub/SeenDisJob">GitHub</a>
+      <a class="btn btn-primary btn-small" href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="top" class="hero container">
+  <!-- Children are placed by grid areas so mobile can put the stage before the site list -->
+  <div class="hero-copy">
+    <ul class="pills">
+      <li>✓ Local-only</li><li>✓ No account</li><li>✓ Free &amp; open source</li>
+    </ul>
+    <h1>You’ve seen this listing.</h1>
+    <p class="lead">Job boards repost, agencies mirror, and titles get reworded. SeenDisJob remembers what you’ve opened locally in your browser and warns you before you apply twice.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#install">Install from GitHub</a>
+      <a class="btn btn-outline" href="#how">See how it works</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <figure class="demo browser" data-step="3"><div class="screen"><img class="a" src="assets/a.webp" alt="A job listing on Remote OK"><img class="b" src="assets/b.webp" alt="The same job on the company’s own site"><img class="warn" src="assets/demo-banner.webp" alt="Warning: you’ve seen this listing"></div><figcaption><span>The same job again. You get a warning.</span><button type="button">Play</button></figcaption></figure><p class="credit">Real captures. Remote OK and ClickHouse aren’t affiliated with SeenDisJob.</p>
+  </div>
+
+  <p class="sites">LinkedIn · Indeed · Greenhouse · Lever · Workday · Company career pages</p>
+</section>
+
+<section id="how" class="how container"><h2>How it helps</h2><article><div><h3>You open a job</h3><p>SeenDisJob notes the title and company on your computer.</p></div><img src="assets/shot-popup.webp" alt="The popup showing the job was recorded" loading="lazy"></article><article><div><h3>It turns up again</h3><p>A repost or the company’s own page, even with a slightly different title.</p></div><img src="assets/shot-banner.webp" alt="The same job on the company’s site" loading="lazy"></article><article><div><h3>You’re warned before applying twice</h3><p>Close the tab, dismiss the note, or mute that listing.</p></div><img src="assets/demo-banner.webp" alt="The warning, with close and dismiss buttons" loading="lazy"></article></section>
+<section id="privacy" class="safe container"><h2>What Chrome will ask you to allow</h2><p class="lead">Your job history stays on your computer. There’s no account and no SeenDisJob server.</p><dl><div><dt>Read your browsing history</dt><dd>It needs to tell one tab from another, so reloading or applying from the same tab doesn’t set off a warning.</dd></div><div><dt>Access to the sites you visit</dt><dd>Job pages can be on any company’s website. A light check on each page looks for job clues. The full reading of a listing starts only after you allow it.</dd></div><div><dt>Modify data you copy and paste</dt><dd>So you can copy a backup of your saved jobs from the dashboard.</dd></div><div><dt>Allow User Scripts</dt><dd>Lets it read the job title and company and show the warning. Chrome cautions that such code isn’t reviewed by Google; ours is public.</dd></div></dl><p>It contacts GitHub at most every 12 hours to check for a new version. <a href="https://github.com/UprightCode-hub/SeenDisJob">Read the code</a>.</p></section>
+<section id="install" class="container reveal">
+  <p class="eyebrow">Desktop Chromium</p>
+  <h2>Install from GitHub</h2>
+  <p class="lead">SeenDisJob isn’t on the Chrome Web Store. Download it from GitHub and load it in Chrome, Edge, Brave, or Vivaldi.</p>
+  <div class="mobile-callout">
+    <p>Chrome extensions require a desktop browser. Copy this link to open it on your computer.</p>
+    <button type="button" class="btn btn-outline" data-copy="page-url">Copy page link</button>
+    <span id="page-url" hidden>https://uprightcode-hub.github.io/SeenDisJob/</span>
+    <span class="copy-status" role="status" aria-live="polite"></span>
+  </div>
+  <ol class="steps">
+    <li>
+      <span class="step-number" aria-hidden="true">1</span>
+      <div>
+        <h3>Download and extract</h3>
+        <p><a class="btn btn-primary" href="https://github.com/UprightCode-hub/SeenDisJob/archive/refs/heads/main.zip">Download the ZIP</a></p>
+        <p>Extract it (on Windows: right-click, <b>Extract All</b>). Keep the folder: moving or deleting it stops the extension.</p>
+        <details>
+          <summary>ZIP blocked by your browser or antivirus? Clone with Git instead</summary>
+          <code id="clone">git clone https://github.com/UprightCode-hub/SeenDisJob.git</code>
+          <button type="button" data-copy="clone">Copy command</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+          <p>On a work computer, ask IT. Never disable your antivirus.</p>
+        </details>
+      </div>
+      <div class="player"><div class="frames"><figure class="frame" data-cap="The right folder contains manifest.json"><div><img loading="lazy" src="assets/i1.webp" width="960" height="600" alt="The right folder contains manifest.json"><i style="left:4.0%;top:90.7%;width:11.2%;height:5.7%"></i></div><figcaption>The right folder contains manifest.json</figcaption></figure></div></div>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">2</span>
+      <div>
+        <h3>Turn on Developer mode</h3>
+        <p>Open <code id="addr">chrome://extensions</code> in your address bar and switch on <b>Developer mode</b>.</p>
+        <button type="button" data-copy="addr">Copy address</button>
+        <span id="status" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="player"><div class="frames"><figure class="frame" data-cap="Developer mode is at the top right"><div><img loading="lazy" src="assets/i2.webp" width="960" height="600" alt="Developer mode is at the top right"><i style="left:74.0%;top:17.2%;width:24.8%;height:7.3%"></i></div><figcaption>Developer mode is at the top right</figcaption></figure></div></div>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">3</span>
+      <div>
+        <h3>Load unpacked</h3>
+        <p>Click <b>Load unpacked</b> and select the extracted folder that directly contains <code>manifest.json</code>. Pin the icon from the puzzle menu.</p>
+      </div>
+      <div class="player"><div class="frames"><figure class="frame" data-cap="Click Load unpacked"><div><img loading="lazy" src="assets/i3a.webp" width="960" height="600" alt="Click Load unpacked"><i style="left:4.0%;top:17.7%;width:20.6%;height:9.5%"></i></div><figcaption>Click Load unpacked</figcaption></figure><figure class="frame" data-cap="Click the SeenDisJob-main folder once"><div><img loading="lazy" src="assets/i3b.webp" width="960" height="600" alt="Click the SeenDisJob-main folder once"><i style="left:12.7%;top:33.2%;width:87.0%;height:5.2%"></i></div><figcaption>Click the SeenDisJob-main folder once</figcaption></figure><figure class="frame" data-cap="Then click Select Folder"><div><img loading="lazy" src="assets/i3c.webp" width="960" height="600" alt="Then click Select Folder"><i style="left:70.3%;top:86.4%;width:13.9%;height:5.5%"></i></div><figcaption>Then click Select Folder</figcaption></figure></div></div>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">4</span>
+      <div>
+        <h3>Allow User Scripts</h3>
+        <p>On the SeenDisJob card, click <b>Details</b> and enable <b>Allow User Scripts</b>. It’s required on Chrome 138+; earlier versions usually only need Developer mode.</p>
+        <p>Chrome warns that this runs code Google hasn’t reviewed. SeenDisJob is open source, so you can read that code first.</p>
+      </div>
+      <div class="player"><div class="frames"><figure class="frame" data-cap="Click Details on the SeenDisJob card"><div><img loading="lazy" src="assets/i4a.webp" width="960" height="600" alt="Click Details on the SeenDisJob card"><i style="left:4.2%;top:69.5%;width:17.6%;height:13.6%"></i></div><figcaption>Click Details on the SeenDisJob card</figcaption></figure><figure class="frame" data-cap="Turn on Allow User Scripts"><div><img loading="lazy" src="assets/i4b.webp" width="960" height="600" alt="Turn on Allow User Scripts"><i style="left:93.4%;top:76.4%;width:4.1%;height:4.1%"></i></div><figcaption>Turn on Allow User Scripts</figcaption></figure></div></div>
+    </li>
+    <li>
+      <span class="step-number" aria-hidden="true">5</span>
+      <div>
+        <h3>Finish setup</h3>
+        <p>The SeenDisJob setup page asks you to allow content checks, then confirms the permission works.</p>
+      </div>
+      <div class="player"><div class="frames"><figure class="frame" data-cap="On the setup page, allow content checks"><div><img loading="lazy" src="assets/i5a.webp" width="960" height="600" alt="On the setup page, allow content checks"><i style="left:1.6%;top:74.7%;width:31.0%;height:11.3%"></i></div><figcaption>On the setup page, allow content checks</figcaption></figure><figure class="frame" data-cap="You’re set"><div><img loading="lazy" src="assets/i5b.webp" width="960" height="600" alt="You’re set"><i style="left:2.6%;top:47.5%;width:79.3%;height:12.8%"></i></div><figcaption>You’re set</figcaption></figure></div></div>
+    </li>
+  </ol>
+</section>
+
+<section id="faq" class="container faq reveal">
+  <h2>Questions</h2>
+  <details><summary>Which browsers work?</summary><p>Chrome, Edge, Brave, Vivaldi, and other desktop Chromium browsers.</p></details>
+  <details><summary>Will it catch every repost?</summary><p>No. Job sites change structure and very different wording can slip through. Treat warnings as a hint.</p></details>
+  <details><summary>Is it a job tracker?</summary><p>No. It counts observed LinkedIn Easy Apply and external apply activity, but doesn’t manage stages, interviews, or offers.</p></details>
+  <details><summary>Can I export to CSV or Excel?</summary><p>Not yet. You can copy a backup of your tracked jobs to your clipboard from Dashboard → Settings.</p></details>
+  <details><summary>Does it update itself?</summary><p>No. The popup and dashboard show a link when a newer version is on GitHub. Download it and reload.</p></details>
+  <details id="matcher"><summary>How does matching work? Try it</summary><div>
+  
+  
+  <p class="lead">Runs a copy of the extension’s own matching.js right in your browser, handling abbreviations, requisition codes, and wording changes. Pick an example or edit either listing.</p>
+  <div class="chips">
+    <button type="button" class="chip" aria-pressed="true" data-values="Sr. Software Eng.|Acme Labs Inc.|Senior Software Engineer|Acme Labs">Abbreviated title</button>
+    <button type="button" class="chip" aria-pressed="false" data-values="Data Analyst (REQ-20931)|Globex|DATA ANALYST|Globex Group">Requisition ID</button>
+    <button type="button" class="chip" aria-pressed="false" data-values="Jr. Backend Dev|Northwind Ltd|Junior Backend Developer|Northwind">Junior shorthand</button>
+    <button type="button" class="chip" aria-pressed="false" data-values="Product Designer|Initech|Product Manager|Initech">Different role</button>
+    <button type="button" class="chip" aria-pressed="false" data-values="Frontend Developer|Acme Labs|Frontend Developer|Northwind">Different company</button>
+  </div>
+  <div class="listing-grid">
+    <fieldset class="card">
+      <legend>Seen earlier</legend>
+      <label for="t1">Job title</label><input id="t1" value="Sr. Software Eng.">
+      <label for="c1">Company</label><input id="c1" value="Acme Labs Inc.">
+    </fieldset>
+    <fieldset class="card">
+      <legend>Open now</legend>
+      <label for="t2">Job title</label><input id="t2" value="Senior Software Engineer">
+      <label for="c2">Company</label><input id="c2" value="Acme Labs">
+    </fieldset>
+  </div>
+  <output id="out" class="result" for="t1 c1 t2 c2" aria-live="polite">
+    <span class="verdict" id="verdict">Loading the matcher</span>
+    <span class="score" id="score"></span>
+    <span class="meter" aria-hidden="true"><span id="meter-fill"></span></span>
+  </output>
+</div></details>
+
+
+  <details><summary>How can I help?</summary><p>Report a broken job site, suggest a matching fix, or add a test on <a href="https://github.com/UprightCode-hub/SeenDisJob/issues">GitHub Issues</a>. <a href="https://flutterwave.com/donate/91lbt43tel7n">Optional support</a> unlocks no extra features.</p></details>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container bar">
+    <p><strong>SeenDisJob</strong> — free and open source · Built by <a href="https://www.linkedin.com/in/wisdom-ekwugha">Wisdom Ekwugha</a></p>
+    <nav aria-label="Project links">
+      <a href="https://github.com/UprightCode-hub/SeenDisJob">GitHub</a>
+      <a href="https://github.com/UprightCode-hub/SeenDisJob/issues">Issues</a>
+      <a href="https://github.com/UprightCode-hub/SeenDisJob/blob/main/LICENSE">MIT</a>
+      <a href="https://github.com/UprightCode-hub/SeenDisJob/blob/main/LICENSE-APACHE-2.0">Apache-2.0</a>
+      <a href="https://flutterwave.com/donate/91lbt43tel7n">Voluntary support</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="matching.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
