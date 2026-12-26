@@ -33,7 +33,7 @@
     <h1>You’ve seen this listing.</h1>
     <p class="lead">Job boards repost, agencies mirror, and titles get reworded. SeenDisJob remembers what you’ve opened locally in your browser and warns you before you apply twice.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#install">Install from GitHub</a>
+      <a class="btn btn-primary d-only" href="#install">Install from GitHub</a><button type="button" class="btn btn-primary m-only" data-send>Send to my computer</button><span class="copy-status m-only" role="status"></span>
       <a class="btn btn-outline" href="#how">See how it works</a>
     </div>
   </div>
@@ -46,17 +46,25 @@
 </section>
 
 <section id="how" class="how container"><h2>How it helps</h2><article><div><h3>You open a job</h3><p>SeenDisJob notes the title and company on your computer.</p></div><img src="assets/shot-popup.webp" alt="The popup showing the job was recorded" loading="lazy"></article><article><div><h3>It turns up again</h3><p>A repost or the company’s own page, even with a slightly different title.</p></div><img src="assets/shot-banner.webp" alt="The same job on the company’s site" loading="lazy"></article><article><div><h3>You’re warned before applying twice</h3><p>Close the tab, dismiss the note, or mute that listing.</p></div><img src="assets/demo-banner.webp" alt="The warning, with close and dismiss buttons" loading="lazy"></article></section>
+<section id="features" class="container">
+<h2>What you get</h2>
+<figure class="browser dash"><img loading="lazy" src="assets/shot-dashboard.webp" width="1600" height="681" alt="SeenDisJob dashboard showing duplicates caught and postings seen"></figure>
+<div class="features">
+<details><summary>Dashboard</summary><p>History, tracked postings, site trust, and backup or clear controls. Tracked postings age out after 60 days.</p></details>
+<details><summary>Popup</summary><p>The current tab’s status and your recent activity.</p></details>
+<details><summary>Application counts</summary><p>LinkedIn Easy Apply and external applications it observes, counted separately. It doesn’t track interviews or offers.</p></details>
+<details><summary>Smarter matching</summary><p>Compares titles and company names while handling abbreviations, requisition codes and wording changes.</p></details>
+<details><summary>Fewer false alarms</summary><p>Ignores reloads, same-tab application flows and listings you mute. Some apply popups can still trigger a warning.</p></details>
+</div>
+<p><a href="https://github.com/UprightCode-hub/SeenDisJob#readme">Read the full details on GitHub</a></p>
+</section>
 <section id="privacy" class="safe container"><h2>What Chrome will ask you to allow</h2><p class="lead">Your job history stays on your computer. There’s no account and no SeenDisJob server.</p><dl><div><dt>Read your browsing history</dt><dd>It needs to tell one tab from another, so reloading or applying from the same tab doesn’t set off a warning.</dd></div><div><dt>Access to the sites you visit</dt><dd>Job pages can be on any company’s website. A light check on each page looks for job clues. The full reading of a listing starts only after you allow it.</dd></div><div><dt>Modify data you copy and paste</dt><dd>So you can copy a backup of your saved jobs from the dashboard.</dd></div><div><dt>Allow User Scripts</dt><dd>Lets it read the job title and company and show the warning. Chrome cautions that such code isn’t reviewed by Google; ours is public.</dd></div></dl><p>It contacts GitHub at most every 12 hours to check for a new version. <a href="https://github.com/UprightCode-hub/SeenDisJob">Read the code</a>.</p></section>
 <section id="install" class="container reveal">
   <p class="eyebrow">Desktop Chromium</p>
   <h2>Install from GitHub</h2>
   <p class="lead">SeenDisJob isn’t on the Chrome Web Store. Download it from GitHub and load it in Chrome, Edge, Brave, or Vivaldi.</p>
-  <div class="mobile-callout">
-    <p>Chrome extensions require a desktop browser. Copy this link to open it on your computer.</p>
-    <button type="button" class="btn btn-outline" data-copy="page-url">Copy page link</button>
-    <span id="page-url" hidden>https://uprightcode-hub.github.io/SeenDisJob/</span>
-    <span class="copy-status" role="status" aria-live="polite"></span>
-  </div>
+  <div class="mobile-callout"><p>Installing needs a computer. Send yourself this page.</p><button type="button" class="btn btn-primary" data-send>Send to my computer</button><span class="copy-status" role="status"></span><p><a href="https://github.com/UprightCode-hub/SeenDisJob">Or view the code on GitHub</a></p><span id="page-url" hidden>https://uprightcode-hub.github.io/SeenDisJob/</span></div>
+  <details id="steps" open><summary>Preview the install steps</summary>
   <ol class="steps">
     <li>
       <span class="step-number" aria-hidden="true">1</span>
@@ -110,6 +118,7 @@
       <div class="player"><div class="frames"><figure class="frame" data-cap="On the setup page, allow content checks"><div><img loading="lazy" src="assets/i5a.webp" width="960" height="600" alt="On the setup page, allow content checks"><i style="left:1.6%;top:74.7%;width:31.0%;height:11.3%"></i></div><figcaption>On the setup page, allow content checks</figcaption></figure><figure class="frame" data-cap="You’re set"><div><img loading="lazy" src="assets/i5b.webp" width="960" height="600" alt="You’re set"><i style="left:2.6%;top:47.5%;width:79.3%;height:12.8%"></i></div><figcaption>You’re set</figcaption></figure></div></div>
     </li>
   </ol>
+  </details>
 </section>
 
 <section id="faq" class="container faq reveal">

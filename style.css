@@ -158,3 +158,10 @@ dl{margin:1.5rem 0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minma
 .steps li{grid-template-columns:3rem minmax(0,1fr)}
 @media (max-width:840px){.steps li{grid-template-columns:minmax(0,1fr)}.player{grid-column:auto}}
 @media (max-width:840px){.frames{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto}}
+
+.dash{margin:1.5rem 0}.dash img{width:100%}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 2rem;margin-bottom:1.5rem}
+.features details{border-top:1px solid var(--rule);padding:.9rem 0}.features summary{font-weight:700}.features p{color:var(--ink-soft);padding-top:.4rem}
+.m-only,#steps>summary{display:none}
+@media (max-width:840px){.d-only{display:none}button.m-only{display:inline-block}span.m-only{display:inline;align-self:center}#steps>summary{display:list-item;font-weight:700;padding:1.25rem 0}
+section.container:not(.hero){padding-block:2.5rem}.how article{gap:.75rem;padding-block:1.25rem}.how article img{max-height:190px}.btn,button,summary{min-height:44px}}

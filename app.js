@@ -68,3 +68,24 @@ document.querySelectorAll('[data-copy]').forEach(button => button.addEventListen
   }
 }));
 
+
+// Phones: share the page, or copy the link if sharing isn't available.
+document.querySelectorAll('[data-send]').forEach(button => button.addEventListener('click', async () => {
+  const url = 'https://uprightcode-hub.github.io/SeenDisJob/';
+  const status = button.nextElementSibling;
+  try {
+    if (navigator.share) await navigator.share({ title: 'SeenDisJob', url });
+    else { await navigator.clipboard.writeText(url); status.textContent = 'Link copied'; }
+  } catch (error) {
+    if (error.name !== 'AbortError') status.textContent = url;
+  }
+}));
+
+// Feature details are open on wide screens; install steps are folded on phones.
+const narrow = matchMedia('(max-width: 840px)');
+function fold() {
+  $('steps').open = !narrow.matches;
+  document.querySelectorAll('.features details').forEach(d => d.open = !narrow.matches);
+}
+narrow.addEventListener('change', fold);
+fold();
